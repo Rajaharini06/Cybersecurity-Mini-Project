@@ -1,0 +1,114 @@
+
+CYBERSECURITY MINI PROJECT
+VULNERABILITY ASSESSMENT FINDINGS
+
+Target IP: 192.168.56.101
+Target Machine: Metasploitable 2
+Assessment Tool: Nmap, WhatWeb and Nikto
+
+--------------------------------------------------
+FINDING 1: ANONYMOUS FTP LOGIN
+--------------------------------------------------
+
+Severity: MEDIUM
+Port: 21
+Service: FTP
+Detected Version: vsftpd 2.3.4
+
+Observation:
+Nmap detected that anonymous FTP login is allowed.
+
+Risk:
+Unauthorised users may access files available through the FTP service.
+
+Recommendation:
+Disable anonymous FTP login and allow access only to authorised users.
+
+--------------------------------------------------
+FINDING 2: OUTDATED APACHE WEB SERVER
+--------------------------------------------------
+
+Severity: HIGH
+Port: 80
+Detected Version: Apache 2.2.8
+
+Observation:
+WhatWeb and Nikto identified an outdated Apache version.
+
+Risk:
+Older software versions may contain known security vulnerabilities.
+
+Recommendation:
+Upgrade Apache to a currently supported and secure version.
+
+--------------------------------------------------
+FINDING 3: OUTDATED PHP VERSION
+--------------------------------------------------
+
+Severity: HIGH
+Detected Version: PHP 5.2.4
+
+Observation:
+The web server is running an outdated PHP version.
+
+Risk:
+Older PHP versions may contain security weaknesses.
+
+Recommendation:
+Upgrade PHP to a supported version and remove unnecessary PHP components.
+
+--------------------------------------------------
+FINDING 4: DIRECTORY INDEXING ENABLED
+--------------------------------------------------
+
+Severity: MEDIUM
+Affected Paths: /icons/, /doc/, /test/
+
+Observation:
+Nikto detected directory indexing on multiple web directories.
+
+Risk:
+Visitors may view directory contents and discover information about server files.
+
+Recommendation:
+Disable directory indexing and restrict access to sensitive directories.
+
+--------------------------------------------------
+FINDING 5: PHP INFORMATION PAGE EXPOSED
+--------------------------------------------------
+
+Severity: MEDIUM
+Affected Path: /phpinfo.php
+
+Observation:
+Nikto detected an accessible PHP information page.
+
+Risk:
+The page may disclose PHP configuration and server information.
+
+Recommendation:
+Remove or restrict access to phpinfo.php in production environments.
+
+--------------------------------------------------
+ADDITIONAL OBSERVATIONS
+--------------------------------------------------
+
+1. HTTP TRACE method is enabled.
+2. Several recommended HTTP security headers are missing.
+3. WebDAV functionality is enabled.
+4. phpMyAdmin documentation and changelog files are exposed.
+
+--------------------------------------------------
+CONCLUSION
+--------------------------------------------------
+
+The assessment identified multiple security weaknesses
+in the Metasploitable 2 test machine.
+
+The findings demonstrate the importance of updating
+software, disabling unnecessary services, restricting
+directory access and applying secure configurations.
+
+No exploitation was performed. The assessment was
+limited to reconnaissance and vulnerability scanning
+within an isolated laboratory environment.

@@ -1,0 +1,6 @@
+# Nmap 7.991 scan initiated Wed Dec 30 21:01:42 2026 as: /usr/lib/nmap/nmap -sS -p- -T4 --max-retries 1 --host-timeout 5m -oN allports.txt 192.168.56.101
+Warning: 192.168.56.101 giving up on port because retransmission cap hit (1).
+Nmap scan report for 192.168.56.101
+Host is up (0.21s latency).
+Skipping host 192.168.56.101 due to host timeout
+# Nmap done at Wed Dec 30 21:06:43 2026 -- 1 IP address (1 host up) scanned in 300.86 seconds
